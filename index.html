@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>~*~ LeMoN iDeAs ~*~ A Gift For YOU!!</title>
+<meta name="description" content="A whimsical home for preserved lemon paste recipe ideas.">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 16px 8px 40px;
+    background: #fffcd6 url("images/lemon-tile.png") repeat;
+    font-family: "Comic Sans MS", "Chalkboard SE", "Comic Neue", cursive;
+    color: #3b2a00;
+    cursor: url("images/favicon.png") 16 16, auto;
+  }
+  a { color: #0000ee; }
+  a:visited { color: #551a8b; }
+  a:hover { color: #ff00ff; background: #ffff66; }
+
+  .page {
+    max-width: 680px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 6px ridge #f5c400;
+    box-shadow: 6px 6px 0 #c99a00;
+  }
+
+  .marquee-bar {
+    background: #000080;
+    color: #ffff00;
+    font-family: "Courier New", monospace;
+    font-weight: bold;
+    padding: 4px 0;
+    border-bottom: 3px double #ffff00;
+  }
+
+  header { text-align: center; padding: 18px 12px 0; }
+  img { max-width: 100%; }
+  h1 {
+    margin: 0;
+    font-family: Impact, "Arial Black", sans-serif;
+    font-size: clamp(38px, 10vw, 68px);
+    letter-spacing: 2px;
+    color: #ffe128;
+    -webkit-text-stroke: 2px #b07d00;
+    text-shadow: 3px 3px 0 #ff9900, 6px 6px 0 #ff3399, 9px 9px 0 #3399ff;
+    transform: rotate(-3deg);
+  }
+  .subtitle {
+    margin: 14px 0 0;
+    font-size: 18px;
+    color: #008000;
+  }
+
+  .rainbow {
+    background: linear-gradient(90deg, red, orange, #e6c200, green, blue, indigo, violet, red);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: rainbow 3s linear infinite;
+    font-weight: bold;
+  }
+  @keyframes rainbow { to { background-position: 200% center; } }
+
+  .blink { animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { visibility: hidden; } }
+
+  hr.fancy {
+    border: 0;
+    height: 12px;
+    margin: 18px 0;
+    background: repeating-linear-gradient(90deg, #ffe128 0 12px, #7bc043 12px 24px);
+  }
+
+  .stage { text-align: center; padding: 0 12px; }
+  .stage img.dancer {
+    width: 225px;
+    height: 225px;
+    image-rendering: pixelated;
+    margin: -24px 0 -10px;
+  }
+  .gift-box {
+    display: inline-block;
+    margin: 6px auto 0;
+    padding: 10px 18px;
+    background: #ff3366;
+    color: #fff;
+    border: 4px outset #ff99bb;
+    font-size: 20px;
+    font-weight: bold;
+    transform: rotate(1.5deg);
+  }
+
+  .welcome {
+    padding: 4px 26px 0;
+    font-size: 17px;
+    line-height: 1.5;
+  }
+  .welcome p { margin: 12px 0; }
+
+  table.menu {
+    width: calc(100% - 40px);
+    margin: 0 20px;
+    border-collapse: separate;
+    border-spacing: 6px;
+  }
+  table.menu td {
+    background: #fff7b0;
+    border: 3px outset #f5c400;
+    padding: 10px;
+    vertical-align: top;
+    width: 33%;
+    font-size: 15px;
+  }
+  table.menu h3 {
+    margin: 0 0 4px;
+    font-size: 17px;
+    color: #c00000;
+  }
+  table.menu img { vertical-align: middle; image-rendering: pixelated; }
+  .soon { color: #888; font-size: 13px; font-style: italic; }
+
+  .construction {
+    margin: 22px 20px 0;
+    padding: 10px;
+    text-align: center;
+    font-family: "Arial Black", Impact, sans-serif;
+    font-size: 18px;
+    color: #000;
+    background: repeating-linear-gradient(-45deg, #ffd800 0 16px, #111 16px 32px);
+    border: 3px solid #000;
+  }
+  .construction span {
+    background: #ffd800;
+    padding: 4px 10px;
+    border: 2px solid #000;
+    display: inline-block;
+  }
+
+  .counter {
+    text-align: center;
+    margin: 22px 0 6px;
+    font-size: 14px;
+  }
+  .counter .digits {
+    display: inline-block;
+    font-family: "Courier New", monospace;
+    font-size: 20px;
+    font-weight: bold;
+    color: #00ff00;
+    background: #000;
+    padding: 2px 6px;
+    letter-spacing: 4px;
+    border: 3px inset #888;
+  }
+
+  footer {
+    text-align: center;
+    padding: 10px 12px 16px;
+    font-size: 13px;
+    font-family: "Times New Roman", Times, serif;
+  }
+  .webring {
+    display: inline-block;
+    margin: 8px 0;
+    padding: 4px 10px;
+    border: 2px dashed #7bc043;
+    background: #f0fff0;
+  }
+  .badges { margin-top: 10px; }
+  .badge {
+    display: inline-block;
+    margin: 3px;
+    padding: 2px 6px;
+    width: 88px;
+    font-family: Verdana, Geneva, sans-serif;
+    font-size: 9px;
+    line-height: 1.2;
+    border: 2px outset #ccc;
+    vertical-align: middle;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .blink, .rainbow { animation: none; }
+  }
+  @media (max-width: 520px) {
+    table.menu, table.menu tbody, table.menu tr, table.menu td { display: block; width: auto; }
+    table.menu td { margin-bottom: 6px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="marquee-bar">
+    <marquee scrollamount="6">🍋 WELCOME 2 LEMON IDEAS!!! 🍋 Happy Holidays from our kitchen to yours!! 🍋 Preserved lemon paste = pure sunshine in a jar 🍋 Bookmark this page!!! 🍋</marquee>
+  </div>
+
+  <header>
+    <h1>LeMoN iDeAs</h1>
+    <p class="subtitle"><img src="images/sparkle.gif" width="24" height="24" alt=""> <span class="rainbow">A very zesty corner of the World Wide Web</span> <img src="images/sparkle.gif" width="24" height="24" alt=""></p>
+  </header>
+
+  <div class="stage">
+    <img class="dancer" src="images/dancing-lemon.gif" width="150" height="150" alt="A cartoon lemon doing a happy little dance">
+    <br>
+    <div class="gift-box">🎁 You got LEMONS! 🎁</div>
+  </div>
+
+  <div class="welcome">
+    <p>Hello friend!! If you've landed here, it means someone who loves you handed you a little jar of <b>preserved lemon paste</b> (the Samin Nosrat kind!) this holiday season. <span class="blink">★</span></p>
+    <p>Salty, bright, a little bit funky, and good on <i>practically everything</i>. This page is where we'll collect our favourite ways to use it. Check back soon!</p>
+  </div>
+
+  <hr class="fancy">
+
+  <table class="menu" role="presentation">
+    <tr>
+      <td>
+        <h3><img src="images/spinning-lemon.gif" width="20" height="20" alt=""> Recipe Ideas</h3>
+        Pastas, dressings, roast chicken, and more.<br>
+        <span class="soon">~ coming soon ~</span>
+      </td>
+      <td>
+        <h3><img src="images/spinning-lemon.gif" width="20" height="20" alt=""> Quick Spoonfuls</h3>
+        Easy ways to sneak it into everyday food.<br>
+        <span class="soon">~ coming soon ~</span>
+      </td>
+      <td>
+        <h3><img src="images/spinning-lemon.gif" width="20" height="20" alt=""> What IS It?</h3>
+        Storing it, keeping it, and why it's magic.<br>
+        <span class="soon">~ coming soon ~</span>
+      </td>
+    </tr>
+  </table>
+
+  <div class="construction"><span>🚧 UNDER CONSTRUCTION 🚧</span></div>
+
+  <div class="counter">
+    You are lemon-lover number<br>
+    <span class="digits">000001</span><br>
+    <span class="soon">(probably)</span>
+  </div>
+
+  <footer>
+    <div class="webring">◄ <a href="#">Prev</a> | 🍋 The Citrus Webring 🍋 | <a href="#">Next</a> ►</div>
+    <br>
+    Best viewed in Netscape Navigator 4.0 at 800×600
+    <div class="badges">
+      <span class="badge" style="background:#ffe128;">🍋 MADE WITH<br><b>LEMONS</b></span>
+      <span class="badge" style="background:#000;color:#0f0;">HTML<br><b>1997 COMPLIANT</b></span>
+      <span class="badge" style="background:#ff99cc;">💌 SIGN MY<br><b>GUESTBOOK</b> (soon)</span>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
