@@ -14,19 +14,30 @@
     font-family: "Comic Sans MS", "Chalkboard SE", "Comic Neue", cursive;
     color: #3b2a00;
   }
-  .page {
-    max-width: 560px;
+  .card {
+    max-width: 520px;
     margin: 0 auto;
-    padding: 24px 16px 20px;
+    padding: 28px 20px 22px;
     text-align: center;
     background: #fff;
     border: 6px ridge #f5c400;
     box-shadow: 6px 6px 0 #c99a00;
   }
+  .xmas {
+    margin: 0;
+    font-size: 28px;
+    font-weight: bold;
+    color: #d40000;
+    text-shadow: 2px 2px 0 #0a7a1f;
+  }
+  .you-got {
+    margin: 22px 0 6px;
+    font-size: 20px;
+  }
   h1 {
-    margin: 0 0 8px;
+    margin: 0;
     font-family: Impact, "Arial Black", sans-serif;
-    font-size: clamp(42px, 12vw, 72px);
+    font-size: clamp(42px, 12vw, 70px);
     line-height: 1;
     color: #ffe128;
     -webkit-text-stroke: 2px #b07d00;
@@ -35,52 +46,37 @@
   }
   .dancer {
     display: block;
-    width: 225px;
+    width: 210px;
     max-width: 100%;
     height: auto;
-    margin: 0 auto;
+    margin: 0 auto -12px;
     image-rendering: pixelated;
   }
-  .gift {
-    display: inline-block;
-    padding: 10px 18px;
-    background: #ff3366;
-    color: #fff;
-    border: 4px outset #ff99bb;
-    font-size: 20px;
-    font-weight: bold;
-    transform: rotate(1.5deg);
+  .from {
+    margin: 0;
+    font-size: 22px;
   }
-  .xmas {
-    margin: 0 0 14px;
-    font-size: 26px;
-    font-weight: bold;
-    color: #d40000;
-    text-shadow: 2px 2px 0 #0a7a1f;
+  .from b { color: #0a7a1f; }
+  .soon {
+    margin: 26px 0 0;
+    padding-top: 14px;
+    border-top: 2px dashed #f5c400;
+    font-size: 15px;
+    color: #8a6a00;
   }
-  .construction {
-    margin-top: 24px;
-    padding: 10px;
-    background: repeating-linear-gradient(-45deg, #ffd800 0 16px, #111 16px 32px);
-    border: 3px solid #000;
-  }
-  .construction span {
-    display: inline-block;
-    padding: 4px 10px;
-    background: #ffd800;
-    border: 2px solid #000;
-    font-family: "Arial Black", Impact, sans-serif;
-    font-size: 16px;
-  }
+  .blink { animation: blink 1.2s steps(1) infinite; }
+  @keyframes blink { 50% { visibility: hidden; } }
+  @media (prefers-reduced-motion: reduce) { .blink { animation: none; } }
 </style>
 </head>
 <body>
-  <div class="page">
+  <div class="card">
     <p class="xmas">🎄 Merry Christmas! 🎄</p>
-    <h1>Preserved<br>Lemon Paste</h1>
+    <p class="you-got">You got&hellip;</p>
+    <h1>Preserved<br>Lemon Paste!</h1>
     <img class="dancer" src="images/dancing-lemon.gif" width="150" height="150" alt="A dancing cartoon lemon">
-    <div class="gift">🎁 from NOG &amp; MFR 🎁</div>
-    <div class="construction"><span>🍋 IDEAS COMING SOON 🍋</span></div>
+    <p class="from">from <b>NOG &amp; MFR</b></p>
+    <p class="soon"><span class="blink">★</span> Ideas for using it coming soon <span class="blink">★</span></p>
   </div>
 </body>
 </html>
