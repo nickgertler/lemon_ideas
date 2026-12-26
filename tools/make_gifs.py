@@ -162,8 +162,6 @@ def save_gif(frames, path, duration):
 
 
 dancing_lemon(OUT / "dancing-lemon.gif")
-spinning_lemon(OUT / "spinning-lemon.gif")
-sparkle(OUT / "sparkle.gif")
 background_tile(OUT / "lemon-tile.png")
 favicon(OUT / "favicon.png")
 print("ok", sorted(p.name for p in OUT.iterdir()))

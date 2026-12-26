@@ -1,6 +1,6 @@
-# Lemon Ideas 🍋
+# Preserved Lemon Paste 🍋
 
-A whimsical, Web 1.0-style site for friends and family who received a jar of preserved lemon paste (Samin Nosrat's) as a 2026 holiday gift — recipe ideas and ways to use it.
+A whimsical, Web 1.0-style site for friends and family who got a jar of preserved lemon paste.
 
 Live at **https://lemons.nog.omg.lol** (GitHub Pages, DNS via Cloudflare).
 
