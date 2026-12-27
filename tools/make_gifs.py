@@ -119,30 +119,63 @@ def sparkle(path, size=(24, 24)):
     save_gif(out, path, duration=110)
 
 
-def background_tile(path, size=64):
-    tile = Image.new("RGB", (size, size), (255, 252, 214))
-    d = ImageDraw.Draw(tile)
-    # checker dots
-    for x in range(0, size, 8):
-        for y in range(0, size, 8):
-            if (x + y) % 16 == 0:
-                d.point((x, y), fill=(250, 232, 150))
-    def mini_lemon(x, y, flip=False):
-        fill, edge = (255, 238, 140), (240, 205, 90)
-        d.ellipse([x - 2, y + 3, x + 3, y + 7], fill=fill, outline=edge)
-        d.ellipse([x + 15, y + 3, x + 20, y + 7], fill=fill, outline=edge)
-        d.ellipse([x, y, x + 18, y + 10], fill=fill, outline=edge)
-        lx = x + 10 if not flip else x + 4
-        d.polygon([(lx, y), (lx + 5, y - 4), (lx + 7, y - 1)], fill=(170, 215, 150))
+def lemon_shape(length, angle, fill, edge, shine=None, ss=8):
+    """Anti-aliased lemon silhouette: an oval with a pointed nub at each end.
 
-    mini_lemon(8, 10)
-    mini_lemon(38, 42, flip=True)
-    tile.save(path)
+    `length` is tip-to-tip in final pixels; `angle` is degrees (PIL, counter-clockwise).
+    Returns an RGBA image just big enough for the rotated lemon.
+    """
+    L = length * ss
+    a, b = L * 0.40, L * 0.29          # body half-length / half-height (~1.4:1)
+    pts = []
+    for i in range(360):
+        t = math.radians(i)
+        # pull the two ends out into soft points
+        tip = math.exp(-((math.cos(t) ** 2 - 1) / 0.035) ** 2)
+        r_x = a * (1 + 0.24 * tip)
+        y_pinch = 1 - 0.10 * abs(math.cos(t)) ** 6
+        pts.append((r_x * math.cos(t), b * math.sin(t) * y_pinch))
+    w = int(L * 1.2)
+    img = Image.new("RGBA", (w, w), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    c = w / 2
+    poly = [(c + x, c + y) for x, y in pts]
+    d.polygon(poly, fill=edge)
+    inset = max(1.2 * ss, L * 0.045)
+    inner = [(c + x * (1 - inset / a), c + y * (1 - inset / b)) for x, y in pts]
+    d.polygon(inner, fill=fill)
+    if shine:
+        d.ellipse([c - a * 0.45, c - b * 0.62, c - a * 0.05, c - b * 0.36], fill=shine)
+    img = img.rotate(angle, resample=Image.BICUBIC, expand=False)
+    img = img.resize((w // ss, w // ss), Image.LANCZOS)
+    return img.crop(img.getbbox())
+
+
+def background_tile(path, size=96):
+    bg = (255, 252, 214)
+    tile = Image.new("RGBA", (size, size), bg + (255,))
+    lem = lemon_shape(30, 35, fill=(255, 233, 120), edge=(238, 200, 70), shine=(255, 248, 205))
+    # two lemons on a half-drop grid; paste wrapped so the tile repeats seamlessly
+    for cx, cy in ((size * 0.25, size * 0.25), (size * 0.75, size * 0.75)):
+        x0, y0 = int(cx - lem.width / 2), int(cy - lem.height / 2)
+        for dx in (-size, 0, size):
+            for dy in (-size, 0, size):
+                tile.alpha_composite(lem, (x0 + dx, y0 + dy)) if 0 <= x0 + dx and 0 <= y0 + dy and x0 + dx + lem.width <= size and y0 + dy + lem.height <= size else _paste_clip(tile, lem, x0 + dx, y0 + dy)
+    tile.convert("RGB").save(path)
+
+
+def _paste_clip(dst, src, x, y):
+    if x >= dst.width or y >= dst.height or x + src.width <= 0 or y + src.height <= 0:
+        return
+    dst.paste(src, (x, y), src)
 
 
 def favicon(path):
-    ic = lemon_body(w=26, h=20).resize((32, 32), Image.NEAREST)
-    ic.save(path)
+    lem = lemon_shape(60, 35, fill=(255, 221, 40), edge=(196, 140, 0), shine=(255, 247, 190))
+    s = max(lem.size)
+    ic = Image.new("RGBA", (s, s), (0, 0, 0, 0))
+    ic.alpha_composite(lem, ((s - lem.width) // 2, (s - lem.height) // 2))
+    ic.resize((64, 64), Image.LANCZOS).save(path)
 
 
 def save_gif(frames, path, duration):
