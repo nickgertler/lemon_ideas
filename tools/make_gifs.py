@@ -25,7 +25,7 @@ RED = (220, 30, 40)
 
 def lemon_body(w=64, h=50):
     """Lemon (with face + leaf) on a transparent layer, no anti-aliasing."""
-    pad = 14
+    pad = 20
     img = Image.new("RGBA", (w + pad * 2, h + pad * 2), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     cx, cy = img.width // 2, img.height // 2 + 3
@@ -36,10 +36,12 @@ def lemon_body(w=64, h=50):
     d.ellipse([cx - w // 2, cy - h // 2, cx + w // 2, cy + h // 2], fill=YELLOW, outline=YELLOW_DARK, width=2)
     # highlight
     d.ellipse([cx - 20, cy - 18, cx - 6, cy - 11], fill=HIGHLIGHT)
-    # leaf + stem
-    d.line([cx + 2, cy - h // 2 + 1, cx + 4, cy - h // 2 - 6], fill=GREEN_DARK, width=2)
-    d.polygon([(cx + 4, cy - h // 2 - 5), (cx + 16, cy - h // 2 - 13), (cx + 22, cy - h // 2 - 4),
-               (cx + 10, cy - h // 2 + 1)], fill=GREEN, outline=GREEN_DARK)
+    # stem + leaf at the left tip, where a lemon actually attaches to the branch
+    sx, sy = cx - w // 2 - 7, cy - 1
+    d.line([sx, sy, sx - 5, sy - 3], fill=GREEN_DARK, width=2)
+    d.polygon([(sx - 5, sy - 3), (sx - 16, sy - 8), (sx - 14, sy - 19), (sx - 4, sy - 13)],
+              fill=GREEN, outline=GREEN_DARK)
+    d.line([sx - 5, sy - 4, sx - 13, sy - 15], fill=GREEN_DARK)
     # face
     d.rectangle([cx - 12, cy - 6, cx - 8, cy - 1], fill=BLACK)
     d.rectangle([cx + 8, cy - 6, cx + 12, cy - 1], fill=BLACK)
@@ -55,7 +57,7 @@ def dancing_lemon(path, frames=12, size=(150, 150)):
     out = []
     for i in range(frames):
         t = 2 * math.pi * i / frames
-        angle = 14 * math.sin(t)
+        angle = -10 + 12 * math.sin(t)  # slight standing tilt, leaf end up
         bounce = int(abs(math.sin(t)) * 10)
         frame = Image.new("RGB", size, KEY)
         d = ImageDraw.Draw(frame)
@@ -71,13 +73,13 @@ def dancing_lemon(path, frames=12, size=(150, 150)):
         d.ellipse([lfoot[0] - 9, lfoot[1] - 3, lfoot[0] + 3, lfoot[1] + 4], fill=RED, outline=BLACK)
         d.ellipse([rfoot[0] - 3, rfoot[1] - 3, rfoot[0] + 9, rfoot[1] + 4], fill=RED, outline=BLACK)
         # arms (wave alternately)
-        sh_y = 72 - bounce
-        la = math.radians(200 + 50 * math.sin(t))
+        sh_y = 86 - bounce  # arms come from the lower body, clear of the tips
+        la = math.radians(172 + 22 * math.sin(t))  # leaf side: smaller, low wave
         ra = math.radians(-20 - 50 * math.sin(t + math.pi))
-        lh = (cx - 30 + 26 * math.cos(la), sh_y + 26 * math.sin(la))
-        rh = (cx + 30 + 26 * math.cos(ra), sh_y + 26 * math.sin(ra))
-        d.line([cx - 30, sh_y, *lh], fill=BLACK, width=3)
-        d.line([cx + 30, sh_y, *rh], fill=BLACK, width=3)
+        lh = (cx - 24 + 34 * math.cos(la), sh_y + 34 * math.sin(la))
+        rh = (cx + 24 + 34 * math.cos(ra), sh_y + 34 * math.sin(ra))
+        d.line([cx - 24, sh_y, *lh], fill=BLACK, width=3)
+        d.line([cx + 24, sh_y, *rh], fill=BLACK, width=3)
         for hx, hy in (lh, rh):
             d.ellipse([hx - 5, hy - 5, hx + 5, hy + 5], fill=WHITE, outline=BLACK)
         # body on top
