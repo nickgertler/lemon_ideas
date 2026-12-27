@@ -5,27 +5,61 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spicy Lemon Relish · Salty Meyer Lemon Paste</title>
 <link rel="icon" type="image/png" href="../images/favicon.png?v=2">
-<link rel="stylesheet" href="../style.css?v=3">
+<link rel="stylesheet" href="../style.css?v=4">
 </head>
 <body>
-  <div class="card recipe">
-    <a class="back" href="../#recipes">&larr; Back</a>
-    <h1>Spicy Lemon Relish</h1>
-    <h2>Ingredients</h2>
-    <ul>
-      <li>¼ cup salty meyer lemon paste</li>
-      <li>¼ cup extra-virgin olive oil</li>
-      <li>1 tablespoon finely chopped cilantro leaves</li>
-      <li>2 teaspoons finely grated fresh ginger</li>
-      <li>1 tablespoon maple or light agave syrup</li>
-      <li>2 to 3 pickled chili peppers, minced</li>
-    </ul>
-    <h2>Steps</h2>
-    <ol>
-      <li>In a small bowl, stir together the lemon paste, olive oil, cilantro, ginger, syrup, and chilies.</li>
-      <li>Taste and adjust the seasoning as needed.</li>
-      <li>Spoon over whatever you're serving.</li>
-    </ol>
+<div class="wrap">
+
+  <header class="card recipe-head">
+    <div class="top">
+      <a href="../#recipes">&larr; Back to the lemon paste</a>
+      <label class="wake"><input type="checkbox" id="wake"> Keep screen awake</label>
+    </div>
+    <h1 class="wordart">🌶️ Spicy Lemon Relish</h1>
+  </header>
+
+  <div class="recipe-body">
+    <section class="card ingredients">
+      <h2>Ingredients</h2>
+      <ul>
+        <li><label><input type="checkbox"><span>¼ cup salty meyer lemon paste</span></label></li>
+        <li><label><input type="checkbox"><span>¼ cup extra-virgin olive oil</span></label></li>
+        <li><label><input type="checkbox"><span>1 tablespoon finely chopped cilantro leaves</span></label></li>
+        <li><label><input type="checkbox"><span>2 teaspoons finely grated fresh ginger</span></label></li>
+        <li><label><input type="checkbox"><span>1 tablespoon maple or light agave syrup</span></label></li>
+        <li><label><input type="checkbox"><span>2 to 3 pickled chili peppers, minced</span></label></li>
+      </ul>
+      <p class="hint">Tap to tick things off.</p>
+    </section>
+    <section class="card steps">
+      <h2>Steps</h2>
+      <ol>
+        <li>In a small bowl, stir together the lemon paste, olive oil, cilantro, ginger, syrup, and chilies.</li>
+        <li>Taste and adjust the seasoning as needed.</li>
+        <li>Spoon over whatever you&#x27;re serving.</li>
+      </ol>
+    </section>
   </div>
+
+  <nav class="more">
+    More recipes:
+    <ul>
+      <li><a href="salty-lemon-soda.html">🥤 Salty Lemon Soda</a></li>
+      <li><a href="lemon-labne-cake.html">🍰 Preserved Lemon and Labne Cake</a></li>
+    </ul>
+  </nav>
+
+</div>
+<script>
+  // Keep the screen on while cooking (where the browser supports it).
+  (function () {
+    if (!("wakeLock" in navigator)) return;
+    var box = document.getElementById("wake"), lock = null;
+    box.parentElement.classList.add("supported");
+    async function on() { try { lock = await navigator.wakeLock.request("screen"); } catch (e) { box.checked = false; } }
+    box.addEventListener("change", function () { box.checked ? on() : (lock && lock.release(), lock = null); });
+    document.addEventListener("visibilitychange", function () { if (box.checked && document.visibilityState === "visible") on(); });
+  })();
+</script>
 </body>
 </html>

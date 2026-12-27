@@ -5,25 +5,59 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Salty Lemon Soda · Salty Meyer Lemon Paste</title>
 <link rel="icon" type="image/png" href="../images/favicon.png?v=2">
-<link rel="stylesheet" href="../style.css?v=3">
+<link rel="stylesheet" href="../style.css?v=4">
 </head>
 <body>
-  <div class="card recipe">
-    <a class="back" href="../#recipes">&larr; Back</a>
-    <h1>Salty Lemon Soda</h1>
-    <h2>Ingredients</h2>
-    <ul>
-      <li>~1 teaspoon salty meyer lemon paste</li>
-      <li>1 large glass of chilled sparkling water</li>
-      <li>Honey, maple syrup, or agave syrup, to taste</li>
-      <li>Ice</li>
-    </ul>
-    <h2>Steps</h2>
-    <ol>
-      <li>Stir the lemon paste into the sparkling water.</li>
-      <li>Sweeten with agave syrup to taste.</li>
-      <li>Serve over ice.</li>
-    </ol>
+<div class="wrap">
+
+  <header class="card recipe-head">
+    <div class="top">
+      <a href="../#recipes">&larr; Back to the lemon paste</a>
+      <label class="wake"><input type="checkbox" id="wake"> Keep screen awake</label>
+    </div>
+    <h1 class="wordart">🥤 Salty Lemon Soda</h1>
+  </header>
+
+  <div class="recipe-body">
+    <section class="card ingredients">
+      <h2>Ingredients</h2>
+      <ul>
+        <li><label><input type="checkbox"><span>~1 teaspoon salty meyer lemon paste</span></label></li>
+        <li><label><input type="checkbox"><span>1 large glass of chilled sparkling water</span></label></li>
+        <li><label><input type="checkbox"><span>Honey, maple syrup, or agave syrup, to taste</span></label></li>
+        <li><label><input type="checkbox"><span>Ice</span></label></li>
+      </ul>
+      <p class="hint">Tap to tick things off.</p>
+    </section>
+    <section class="card steps">
+      <h2>Steps</h2>
+      <ol>
+        <li>Stir the lemon paste into the sparkling water.</li>
+        <li>Sweeten with agave syrup to taste.</li>
+        <li>Serve over ice.</li>
+      </ol>
+    </section>
   </div>
+
+  <nav class="more">
+    More recipes:
+    <ul>
+      <li><a href="spicy-lemon-relish.html">🌶️ Spicy Lemon Relish</a></li>
+      <li><a href="lemon-labne-cake.html">🍰 Preserved Lemon and Labne Cake</a></li>
+    </ul>
+  </nav>
+
+</div>
+<script>
+  // Keep the screen on while cooking (where the browser supports it).
+  (function () {
+    if (!("wakeLock" in navigator)) return;
+    var box = document.getElementById("wake"), lock = null;
+    box.parentElement.classList.add("supported");
+    async function on() { try { lock = await navigator.wakeLock.request("screen"); } catch (e) { box.checked = false; } }
+    box.addEventListener("change", function () { box.checked ? on() : (lock && lock.release(), lock = null); });
+    document.addEventListener("visibilitychange", function () { if (box.checked && document.visibilityState === "visible") on(); });
+  })();
+</script>
 </body>
 </html>
