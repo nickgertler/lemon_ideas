@@ -3,80 +3,50 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Preserved Lemon Paste</title>
+<title>Salty Meyer Lemon Paste</title>
 <link rel="icon" type="image/png" href="images/favicon.png?v=2">
-<style>
-  *, *::before, *::after { box-sizing: border-box; }
-  body {
-    margin: 0;
-    padding: 24px 8px 40px;
-    background: #fffcd6 url("images/lemon-tile.png") repeat;
-    font-family: "Comic Sans MS", "Chalkboard SE", "Comic Neue", cursive;
-    color: #3b2a00;
-  }
-  .card {
-    max-width: 520px;
-    margin: 0 auto;
-    padding: 28px 20px 22px;
-    text-align: center;
-    background: #fff;
-    border: 6px ridge #f5c400;
-    box-shadow: 6px 6px 0 #c99a00;
-  }
-  .xmas {
-    margin: 0;
-    font-size: 28px;
-    font-weight: bold;
-    color: #d40000;
-    text-shadow: 2px 2px 0 #0a7a1f;
-  }
-  .you-got {
-    margin: 22px 0 6px;
-    font-size: 20px;
-  }
-  h1 {
-    margin: 0;
-    font-family: Impact, "Arial Black", sans-serif;
-    font-size: clamp(42px, 12vw, 70px);
-    line-height: 1;
-    color: #ffe128;
-    -webkit-text-stroke: 2px #b07d00;
-    text-shadow: 3px 3px 0 #ff9900, 6px 6px 0 #ff3399, 9px 9px 0 #3399ff;
-    transform: rotate(-3deg);
-  }
-  .dancer {
-    display: block;
-    width: 210px;
-    max-width: 100%;
-    height: auto;
-    margin: 0 auto -12px;
-    image-rendering: pixelated;
-  }
-  .from {
-    margin: 0;
-    font-size: 22px;
-  }
-  .from b { color: #0a7a1f; }
-  .soon {
-    margin: 26px 0 0;
-    padding-top: 14px;
-    border-top: 2px dashed #f5c400;
-    font-size: 15px;
-    color: #8a6a00;
-  }
-  .blink { animation: blink 1.2s steps(1) infinite; }
-  @keyframes blink { 50% { visibility: hidden; } }
-  @media (prefers-reduced-motion: reduce) { .blink { animation: none; } }
-</style>
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
   <div class="card">
-    <p class="xmas">🎄 Merry Christmas! 🎄</p>
-    <p class="you-got">You got&hellip;</p>
-    <h1>Preserved<br>Lemon Paste!</h1>
-    <img class="dancer" src="images/dancing-lemon.gif?v=2" width="150" height="150" alt="A dancing cartoon lemon">
-    <p class="from">from <b>NOG &amp; MFR</b></p>
-    <p class="soon"><span class="blink">★</span> Ideas for using it coming soon <span class="blink">★</span></p>
+
+    <header class="gift">
+      <p class="xmas">🎄 Merry Christmas! 🎄</p>
+      <p class="you-got">You got&hellip;</p>
+      <h1>Salty Meyer<br>Lemon Paste!</h1>
+      <img class="dancer" src="images/dancing-lemon.gif?v=2" width="150" height="150" alt="A dancing cartoon lemon">
+      <p class="from">from <b>NOG &amp; MFR</b></p>
+    </header>
+
+    <hr class="divider">
+
+    <main class="qa">
+      <h2>What ever shall I do with such a thing?</h2>
+      <p>So glad you asked! We've written up a few specific <a href="#recipes">recipes below</a>, and if you look for dishes that use preserved lemon paste (often in a lot of Moroccan/North African cuisine) you'll find plenty of recipes.</p>
+      <p>Our best advice is just to use it anywhere you'd use lemon. Add a spoonful to a soup to brighten it up, add it to yoghurt for an easy veg dip, throw it in a salad dressing or on some roasted vegetables. It's delightfully versatile.</p>
+      <p class="salty">⚠️ One word to the wise: as the name implies, <strong>the paste is very salty</strong>, so make sure you account for that and reduce salt elsewhere in your recipe to compensate.</p>
+
+      <h2>What's in it?</h2>
+      <p>Meyer lemons, turmeric, salt</p>
+
+      <h2>Ok, but what's a Meyer lemon?</h2>
+      <p>It's a cross between a lemon and a mandarin. Think of it like a sweet, floral lemon (or like a very sour mandarin if you're a glass half-empty type).</p>
+
+      <h2>Where does this come from?</h2>
+      <p>The original recipe, and most of the uses we've described above, come from <a href="https://ciaosamin.com">Samin Nosrat's</a> excellent book <i>Good Things</i>.</p>
+    </main>
+
+    <hr class="divider">
+
+    <section id="recipes">
+      <h2 class="wordart recipes-title">Recipes</h2>
+      <nav class="recipe-boxes">
+        <a href="recipes/spicy-lemon-relish.html"><span class="icon">🌶️</span>Spicy Lemon Relish</a>
+        <a href="recipes/salty-lemon-soda.html"><span class="icon">🥤</span>Salty Lemon Soda</a>
+        <a href="recipes/lemon-labne-cake.html"><span class="icon">🍰</span>Preserved Lemon and Labne Cake</a>
+      </nav>
+    </section>
+
   </div>
 </body>
 </html>
